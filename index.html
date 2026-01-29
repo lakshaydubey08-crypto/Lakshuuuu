@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>A Letter for Akshu</title>
+
+<style>
+  * {margin:0;padding:0;box-sizing:border-box;font-family:'Georgia', serif;}
+  body, html {
+    height:100%;
+    overflow:hidden;
+    background: linear-gradient(135deg, #fde2e4, #f7d6d6);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+  }
+
+  /* PASSWORD SCREEN */
+  #lockScreen {
+    position:absolute; inset:0;
+    background: rgba(0,0,0,0.75);
+    display:flex; flex-direction:column; justify-content:center; align-items:center;
+    color:#fff; z-index:10; padding:20px;
+  }
+  #lockScreen input {
+    padding:12px; font-size:16px; border-radius:8px; border:none; outline:none;
+    margin-top:10px; width:80%; max-width:280px;
+  }
+  #lockScreen button {
+    margin-top:15px; padding:10px 25px; border-radius:20px; border:none;
+    background:#f4b6c2; font-size:16px; cursor:pointer;
+  }
+
+  /* PETALS */
+  .petal {
+    position:absolute;
+    width:15px; height:15px;
+    background: pink;
+    border-radius:50%;
+    opacity:0.8;
+    pointer-events:none;
+    animation: fall linear infinite;
+  }
+  @keyframes fall {
+    0% {transform: translateY(-50px) rotate(0deg);}
+    100% {transform: translateY(110vh) rotate(360deg);}
+  }
+
+  /* CONTAINER */
+  .container { text-align:center; padding:20px; position:relative; z-index:1; }
+
+  /* ENVELOPE */
+  .envelope {
+    width:260px; height:180px;
+    background:#fff; position:relative; border-radius:6px; cursor:pointer;
+    box-shadow:0 10px 25px rgba(0,0,0,0.15);
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float {0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+  .envelope::before {
+    content:'';
+    position:absolute;
+    top:0; left:0;
+    width:0; height:0;
+    border-left:130px solid transparent;
+    border-right:130px solid transparent;
+    border-top:90px solid #f4b6c2;
+  }
+
+  /* LETTER */
+  .letter {
+    position:absolute; top:20px; left:50%; transform:translateX(-50%);
+    width:85%; background:#fffdf8; padding:20px; border-radius:6px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.15); opacity:0;
+    transition: all 1s ease;
+  }
+  .letter.open { top:-220px; opacity:1; }
+  .letter p { font-size:15px; line-height:1.6; margin-bottom:10px; color:#333; }
+  .letter .title { font-family:'cursive'; font-size:20px; margin-bottom:10px; }
+
+  @media(max-width:480px) {
+    .envelope { width:220px; height:160px; }
+    .letter { font-size:14px; }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- PASSWORD SCREEN -->
+<div id="lockScreen">
+  <h2>This letter is private</h2>
+  <p style="margin-top:8px;font-size:14px;">Enter the password</p>
+  <input type="password" id="password" placeholder="Password" />
+  <button onclick="unlock()">Open</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="container">
+  <div class="envelope" onclick="openLetter()">
+    <div class="letter" id="letter">
+      <div class="title">To Akshu,</div>
+      <p>I know words can’t erase the hurt, but I need you to know this from my heart.</p>
+      <p>I’m sorry for the times I let you down, for the moments I wasn’t patient,</p>
+      <p>and for the words left unsaid that should have been said.</p>
+      <p>You’ve always been kind, caring, and patient with me,</p>
+      <p>and I regret not showing you the same in return sometimes.</p>
+      <p>I hope you can feel how truly sorry I am,</p>
+      <p>and maybe in time, forgive me for the moments I stumbled.</p>
+      <p style="margin-top:12px;"><strong>I am sorry, Akshu. Always thinking of you.</strong></p>
+    </div>
+  </div>
+  <p style="margin-top:15px;color:#444;font-size:14px;">Tap the envelope</p>
+</div>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" src="ThinkinBoutYou.mp3" autoplay loop></audio>
+
+<script>
+  const correctPassword = "akshu"; // CHANGE PASSWORD HERE
+
+  function unlock() {
+    const input = document.getElementById("password").value;
+    if(input===correctPassword){
+      document.getElementById("lockScreen").style.display="none";
+      document.getElementById("bgMusic").play();
+    } else { alert("Wrong password"); }
+  }
+
+  function openLetter() {
+    document.getElementById("letter").classList.toggle("open");
+  }
+
+  // PETALS ANIMATION
+  const container = document.body;
+  function createPetal(){
+    const petal = document.createElement('div');
+    petal.classList.add('petal');
+    petal.style.left = Math.random()*100+'vw';
+    petal.style.animationDuration = (5+Math.random()*5)+'s';
+    petal.style.width = petal.style.height = (10+Math.random()*15)+'px';
+    petal.style.background = `hsl(${Math.random()*360},70%,80%)`;
+    container.appendChild(petal);
+    setTimeout(()=>{ petal.remove(); }, 10000);
+  }
+  setInterval(createPetal, 300);
+</script>
+
+</body>
+</html>
